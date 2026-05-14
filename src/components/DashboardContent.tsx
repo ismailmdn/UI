@@ -15,6 +15,7 @@ import {
   ImageIcon
 } from "lucide-react";
 import Image from "next/image";
+import { WelcomeWidget } from "./WelcomeWidget";
 
 export function DashboardContent() {
   const templatesScrollRef = useRef<HTMLDivElement>(null);
@@ -31,61 +32,7 @@ export function DashboardContent() {
   return (
     <div className="flex-1 bg-[#f9fafc] h-screen overflow-y-auto modern-scrollbar px-10 py-8">
       {/* Top Progress Widget */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-6 mb-12 relative shadow-sm w-full">
-        <button className="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
-          <X className="w-5 h-5" />
-        </button>
-        <h2 className="text-xl font-bold text-gray-900 mb-2">Your first steps on revid.ai</h2>
-        <p className="text-sm text-gray-500 mb-8">Complete these missions to get familiar with the platform and earn free credits.</p>
-        
-        <div className="flex items-start gap-4">
-          {/* Step 1 */}
-          <div className="relative">
-            <div className="bg-white border-2 border-emerald-400 rounded-xl p-4 w-64 shadow-[0_4px_15px_rgba(16,185,129,0.1)]">
-              <div className="flex gap-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-500 shrink-0">
-                  <UserPlus className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 text-sm">Create your account</h3>
-                  <p className="text-xs text-gray-500 mt-0.5">Sign up for free on revid.ai</p>
-                </div>
-              </div>
-              <div className="text-xs font-semibold text-gray-400 line-through decoration-gray-400">+70 free credits</div>
-            </div>
-            <div className="absolute -top-3 -right-3 bg-emerald-400 rounded-full w-6 h-6 flex items-center justify-center text-white border-2 border-white">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          
-          {/* Progress Line */}
-          <div className="flex-1 h-px bg-gray-200 mt-10 relative">
-            <div className="absolute w-1/2 h-full bg-emerald-400 left-0"></div>
-            <div className="absolute left-1/2 -ml-2 -mt-1.5 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-white"></div>
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="w-1 h-1 rounded-full bg-gray-200"></div>
-              ))}
-            </div>
-          </div>
-
-          {/* Step 2 */}
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 w-64 opacity-60">
-            <div className="flex gap-3 mb-4">
-              <div className="w-10 h-10 bg-white border border-gray-200 rounded-lg flex items-center justify-center text-gray-600 shrink-0">
-                <Video className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Create your first video</h3>
-                <p className="text-xs text-gray-500 mt-0.5">Customize & generate a video</p>
-              </div>
-            </div>
-            <div className="inline-block bg-gray-200/50 text-gray-600 text-[10px] font-semibold px-2 py-1 rounded-full">
-              +10 free credits
-            </div>
-          </div>
-        </div>
-      </div>
+      <WelcomeWidget />
 
       {/* Main Content Area */}
       <div className="w-full">
